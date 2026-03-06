@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Pharmazest | Pharmaceutical Grade Skincare</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="bg-mesh">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <div class="floating-socials">
+        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i><span>Facebook</span></a>
+        <a href="#" class="social-link"><i class="fab fa-instagram"></i><span>Instagram</span></a>
+        <a href="#" class="social-link"><i class="fab fa-tiktok"></i><span>TikTok</span></a>
+    </div>
+
+    <nav>
+        <div class="logo"><a href="index.html" style="text-decoration: none; color: inherit;">PHARMAZEST</a></div>
+        <div class="nav-links">
+            <a href="index.html" class="active">Home</a>
+            <a href="about.html">About</a>
+            <a href="account.html">My Account</a>
+            <a href="contact.html">Contact</a>
+            <a href="#" class="cart-btn">Cart (0)</a>
+        </div>
+        <div class="mobile-menu-toggle">
+            <i class="fas fa-bars"></i>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero" id="hero-pin">
+            <div class="hero-layout">
+                <div class="hero-visual-area glass">
+                    <div id="three-container"></div>
+                </div>
+                <div class="hero-content-area">
+                    <div class="detail-info">
+                        <span class="product-tag reveal-text" id="dynamic-tag">Revitalize</span>
+                        <h1 class="reveal-text" id="dynamic-title">Midnight Serum</h1>
+                        <p class="hero-sub reveal-text" id="dynamic-desc">
+                            Experience pharmaceutical-grade skincare engineered for aesthetic perfection.
+                        </p>
+
+
+
+                        <div class="hero-cta-group">
+                            <button class="cta-btn secondary" id="view-detail-btn">View Detail</button>
+                            <button class="cta-btn" id="dynamic-cta">Add to Cart - $45</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+        <!-- Product Data Store (Invisible) -->
+        <div id="product-data" style="display: none;">
+            <div class="p-data" data-tag="Revitalize" data-title="Clinical <br><span>Elegance.</span>"
+                data-desc="Experience pharmaceutical-grade skincare engineered for aesthetic perfection."
+                data-price="45" data-name="Midnight Serum"></div>
+            <div class="p-data" data-tag="Purify" data-title="Cloud <br><span>Cleanser.</span>"
+                data-desc="Gentle micro-foaming technology that preserves natural moisture barriers." data-price="32"
+                data-name="Cloud Cleanser"></div>
+            <div class="p-data" data-tag="Hydrate" data-title="Silk <br><span>Essence.</span>"
+                data-desc="Velvet-shield hydration complex for a luminous, healthy glow." data-price="58"
+                data-name="Silk Essence Cream"></div>
+            <div class="p-data" data-tag="Balance" data-title="Radiance <br><span>Toner.</span>"
+                data-desc="PH-optimizing formula with Alpine rose water and mineral ferments." data-price="28"
+                data-name="Radiance Toner"></div>
+            <div class="p-data" data-tag="Clear" data-title="Spotoff <br><span>Serum.</span>"
+                data-desc="Advanced targeted formula to eliminate blemishes and prevent breakouts." data-price="45"
+                data-name="Spotoff Serum"></div>
+            <div class="p-data" data-tag="Power" data-title="Strength <br><span>Elixir.</span>"
+                data-desc="Enriched with biotin to promote hair resilience and natural power." data-price="58"
+                data-name="Strength Elixir"></div>
+            <div class="p-data" data-tag="Glow" data-title="Trend <br><span>Essence.</span>"
+                data-desc="Cutting-edge whitening innovations for a luminous, clinical glow." data-price="72"
+                data-name="Trend Essence"></div>
+        </div>
+    </main>
+
+
+
+
+    <div id="cart-sidebar" class="cart-sidebar glass">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button class="close-cart">&times;</button>
+        </div>
+        <div class="cart-items">
+            <!-- Items will be injected by main.js -->
+            <div class="empty-cart-msg">Your cart is empty</div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span class="total-amount">$0.00</span>
+            </div>
+            <button class="checkout-btn">Checkout Now</button>
+        </div>
+    </div>
+
+    <!-- Product Quick-View Modal -->
+    <div id="product-modal" class="modal-overlay">
+        <div class="modal-content glass">
+            <button class="close-modal">&times;</button>
+            <div class="modal-body">
+                <span class="product-tag" id="modal-tag">Category</span>
+                <h2 id="modal-title">Product Title</h2>
+                <div class="modal-separator"></div>
+                <p id="modal-desc">Detailed product description will appear here.</p>
+                <div class="modal-footer">
+                    <button class="cta-btn mini" id="modal-cart-btn">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+    <script src="three-scene.js"></script>
+</body>
+
+</html>

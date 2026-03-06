@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | The Pharmazest</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Specific Styles for About Page */
+        .about-content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            margin-top: 50px;
+            align-items: center;
+        }
+
+        .about-text {
+            padding: 40px;
+            border-radius: 20px;
+        }
+
+        .about-visual img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: transform 0.5s ease;
+        }
+
+        .about-visual:hover img {
+            transform: scale(1.02);
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .value-card {
+            padding: 30px;
+            text-align: center;
+            border-radius: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .value-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .value-card i {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+
+        .value-card h3 {
+            margin-bottom: 15px;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+        }
+
+        .center-text {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* New Responsive Classes */
+        .about-hero {
+            padding-top: 150px;
+            padding-bottom: 50px;
+        }
+
+        .about-title {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+
+        .science-section {
+            padding: 100px 10%;
+        }
+
+        .hero-sub {
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .about-hero {
+                padding-top: 120px;
+                padding-bottom: 30px;
+            }
+
+            .about-title {
+                font-size: 2.2rem;
+            }
+
+            .science-section {
+                padding: 60px 5%;
+            }
+
+            .about-content-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+                margin-top: 30px;
+            }
+
+            .about-content-grid.reverse {
+                display: flex;
+                flex-direction: column-reverse;
+            }
+
+            .about-text {
+                padding: 20px;
+                text-align: center;
+            }
+
+            .values-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg-mesh">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <div class="floating-socials">
+        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i><span>Facebook</span></a>
+        <a href="#" class="social-link"><i class="fab fa-instagram"></i><span>Instagram</span></a>
+        <a href="#" class="social-link"><i class="fab fa-tiktok"></i><span>TikTok</span></a>
+    </div>
+
+    <nav>
+        <div class="logo"><a href="index.html" style="text-decoration: none; color: inherit;">PHARMAZEST</a></div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html" class="active">About</a>
+            <a href="account.html">My Account</a>
+            <a href="contact.html">Contact</a>
+            <a href="#" class="cart-btn">Cart (0)</a>
+        </div>
+        <div class="mobile-menu-toggle">
+            <i class="fas fa-bars"></i>
+        </div>
+    </nav>
+
+
+
+    <main>
+        <!-- About Hero -->
+        <section class="about-hero themed-section">
+            <div class="about-content-grid">
+                <div class="about-text glass reveal-text">
+                    <span class="product-tag reveal-text" style="display: block; margin-bottom: 10px;">Our Story</span>
+                    <h1 class="reveal-text about-title">Science
+                        Meets <br><span style="color: var(--accent);">Soul.</span></h1>
+
+                    <p class="hero-sub">Founded on the principle that clinical efficacy and
+                        sensory luxury should coexist, Pharmazest bridges the gap between pharmaceutical precision and
+                        aesthetic elegance.</p>
+                    <p>Our formulations are rigorously tested, dermatologist-approved, and crafted to deliver visible
+                        transformation while preserving the skin's natural integrity.</p>
+                </div>
+                <div class="about-visual glass reveal-text">
+                    <img src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&q=80&w=800"
+                        alt="Laboratory Science">
+                </div>
+            </div>
+        </section>
+
+        <!-- The Science Section -->
+        <section class="science-section">
+            <div class="section-header center-text">
+                <span class="product-tag">The Process</span>
+                <h2>Pharmaceutical Grade. <br><span>Clinically Proven.</span></h2>
+            </div>
+
+            <div class="values-grid">
+                <div class="value-card glass reveal-value">
+                    <i class="fas fa-flask"></i>
+                    <h3>Precision Formulations</h3>
+                    <p>Every ingredient is selected at its most effective concentration. No fillers, just potent actives
+                        designed to target specific skin concerns.</p>
+                </div>
+                <div class="value-card glass reveal-value">
+                    <i class="fas fa-leaf"></i>
+                    <h3>Refined Purity</h3>
+                    <p>We use advanced filtration and extraction methods to ensure the absolute purity of our botanical
+                        and clinical compounds.</p>
+                </div>
+                <div class="value-card glass reveal-value">
+                    <i class="fas fa-check-circle"></i>
+                    <h3>Dermatologist Tested</h3>
+                    <p>Safety is paramount. All our products undergo rigorous clinical testing to ensure they are safe
+                        for even the most sensitive skin.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Comparison / Why Us -->
+        <section class="why-us-section themed-section">
+            <div class="about-content-grid reverse">
+                <div class="about-text glass">
+                    <span class="product-tag">Our Vision</span>
+                    <h2>Elevating Daily Rituals.</h2>
+                    <p style="margin-top: 20px;">Skincare is more than a routine; it's a moment of self-care. We believe
+                        that the texture, scent, and feel of a product are just as important as its results.</p>
+                    <a href="index.html" class="cta-btn secondary"
+                        style="margin-top: 30px; display: inline-block;">Explore Collection</a>
+                </div>
+                <div class="about-visual glass">
+                    <img src="https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?auto=format&fit=crop&q=80&w=800"
+                        alt="Skincare Ritual">
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Cart Sidebar (Consistent across pages) -->
+    <div id="cart-sidebar" class="cart-sidebar glass">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button class="close-cart">&times;</button>
+        </div>
+        <div class="cart-items">
+            <div class="empty-cart-msg">Your cart is empty</div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span class="total-amount">$0.00</span>
+            </div>
+            <button class="checkout-btn">Checkout Now</button>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+    <script>
+        // Simple reveal animation for About details
+        window.addEventListener('load', () => {
+            gsap.from('.reveal-text', {
+                y: 50,
+                opacity: 0,
+                duration: 1,
+                stagger: 0.2,
+                ease: "power2.out"
+            });
+
+            gsap.from('.reveal-value', {
+                scrollTrigger: {
+                    trigger: '.values-grid',
+                    start: "top 80%"
+                },
+                y: 50,
+                opacity: 0,
+                duration: 0.8,
+                stagger: 0.2,
+                ease: "back.out(1.7)"
+            });
+        });
+    </script>
+</body>
+
+</html>

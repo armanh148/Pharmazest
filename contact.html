@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | The Pharmazest</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="contact-page">
+    <div class="bg-mesh">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <div class="floating-socials">
+        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i><span>Facebook</span></a>
+        <a href="#" class="social-link"><i class="fab fa-instagram"></i><span>Instagram</span></a>
+        <a href="#" class="social-link"><i class="fab fa-tiktok"></i><span>TikTok</span></a>
+    </div>
+
+    <nav>
+        <div class="logo"><a href="index.html" style="text-decoration: none; color: inherit;">PHARMAZEST</a></div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="account.html">My Account</a>
+            <a href="contact.html" class="active">Contact</a>
+            <a href="#" class="cart-btn">Cart (0)</a>
+        </div>
+        <div class="mobile-menu-toggle">
+            <i class="fas fa-bars"></i>
+        </div>
+    </nav>
+
+
+    <main
+        style="padding: 150px 10% 100px; min-height: 80vh; display: flex; align-items: center; justify-content: center;">
+        <div class="checkout-form glass contact-container"
+            style="max-width: 1500px; width: 100%; display: flex; gap: 80px; align-items: center; padding: 60px;">
+
+            <div class="contact-text" style="flex: 0.8; text-align: left;">
+                <h1
+                    style="font-family: 'Playfair Display', serif; font-size: 5rem; margin-bottom: 20px; line-height: 1.1;">
+                    Get in <span style="color: var(--accent);">Touch.</span></h1>
+                <div class="modal-separator"
+                    style="width: 50px; height: 2px; background: var(--accent); margin-bottom: 30px;"></div>
+                <p style="opacity: 0.7; font-size: 1.2rem; line-height: 1.6; font-weight: 300;">
+                    Have questions about our clinical regimens? Our specialists are here to guide your luxury aesthetic
+                    journey.
+                </p>
+                <div class="contact-socials"
+                    style="margin-top: 40px; display: flex; gap: 20px; font-size: 1.5rem; opacity: 0.6;">
+                    <i class="fab fa-facebook-f"></i>
+                    <i class="fab fa-instagram"></i>
+                    <i class="fab fa-tiktok"></i>
+                </div>
+            </div>
+
+            <form id="contact-form" style="flex: 1.2; display: grid; grid-template-columns: 1fr 1fr; gap: 20px;"
+                onsubmit="event.preventDefault(); alert('Message Sent Successfully!'); this.reset();">
+                <div style="grid-column: span 1;">
+                    <label style="display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.9rem;">Full
+                        Name</label>
+                    <input type="text" placeholder="John Doe" class="glass-input" required>
+                </div>
+                <div style="grid-column: span 1;">
+                    <label style="display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.9rem;">Email
+                        Address</label>
+                    <input type="email" placeholder="john@example.com" class="glass-input" required>
+                </div>
+                <div style="grid-column: span 2;">
+                    <label
+                        style="display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.9rem;">Subject</label>
+                    <input type="text" placeholder="Inquiry about Midnight Serum" class="glass-input" required>
+                </div>
+                <div style="grid-column: span 2;">
+                    <label
+                        style="display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.9rem;">Message</label>
+                    <textarea placeholder="Your message here..." class="glass-input"
+                        style="min-height: 150px; resize: none;" required></textarea>
+                </div>
+                <div style="grid-column: span 2; margin-top: 10px;">
+                    <button class="cta-btn" style="width: 100%;">Send Message</button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <div id="cart-sidebar" class="cart-sidebar glass">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button class="close-cart">&times;</button>
+        </div>
+        <div class="cart-items">
+            <div class="empty-cart-msg">Your cart is empty</div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span class="total-amount">$0.00</span>
+            </div>
+            <button class="checkout-btn">Checkout Now</button>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+
+</html>

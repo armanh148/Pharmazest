@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details | The Pharmazest</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="product-page">
+    <div class="cursor-follower"></div>
+
+    <div class="floating-socials">
+        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i><span>Facebook</span></a>
+        <a href="#" class="social-link"><i class="fab fa-instagram"></i><span>Instagram</span></a>
+        <a href="#" class="social-link"><i class="fab fa-tiktok"></i><span>TikTok</span></a>
+    </div>
+
+    <div class="bg-mesh">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <nav>
+        <div class="logo"><a href="index.html" style="text-decoration: none; color: inherit;">PHARMAZEST</a></div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="account.html">My Account</a>
+            <a href="contact.html">Contact</a>
+            <a href="#" class="cart-btn">Cart (0)</a>
+        </div>
+        <div class="mobile-menu-toggle">
+            <i class="fas fa-bars"></i>
+        </div>
+    </nav>
+
+    <main style="padding-top: 150px; min-height: 100vh;">
+        <div class="checkout-container"> <!-- Using this for layout consistency -->
+
+            <div class="product-visual-container glass">
+                <div id="three-container"></div>
+            </div>
+
+            <div class="product-details-container glass">
+                <span class="product-tag" id="detail-tag">Category</span>
+                <h1 id="detail-title">Product Name</h1>
+                <div class="modal-separator"></div>
+                <p id="detail-desc">
+                    Detailed product description will appear here.
+                </p>
+
+                <div class="purchase-actions">
+                    <span id="detail-price">$00</span>
+
+                    <div class="quantity-selector glass">
+                        <button id="qty-minus">-</button>
+                        <span id="qty-value">1</span>
+                        <button id="qty-plus">+</button>
+                    </div>
+
+                    <button class="cta-btn" id="detail-add-btn">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="cart-sidebar" class="cart-sidebar glass">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button class="close-cart">&times;</button>
+        </div>
+        <div class="cart-items">
+            <div class="empty-cart-msg">Your cart is empty</div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span class="total-amount">$0.00</span>
+            </div>
+            <button class="checkout-btn">Checkout Now</button>
+        </div>
+    </div>
+
+
+
+    <script src="main.js"></script>
+    <script>
+        // Specific logic for product detailing if on this page
+        window.addEventListener('load', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = urlParams.get('id');
+
+            // We need the same data as index.html
+            // For now, we manually define or fetch. Since it's a small project, 
+            // a shared JSON or fetching from hidden divs works. 
+            // But since this is a new page, we'll redefine the data mapping or read from index.html (if we were using a framework).
+            // A simple approach is to use the same product colors/data in main.js
+
+            const products = [
+                { name: "Midnight Serum", tag: "Revitalize", price: 45, desc: "Experience pharmaceutical-grade skincare engineered for aesthetic perfection.", img: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=600" },
+                { name: "Cloud Cleanser", tag: "Purify", price: 32, desc: "Gentle micro-foaming technology that preserves natural moisture barriers.", img: "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&q=80&w=600" },
+                { name: "Silk Essence Cream", tag: "Hydrate", price: 58, desc: "Velvet-shield hydration complex for a luminous, healthy glow.", img: "https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&q=80&w=600" },
+                { name: "Radiance Toner", tag: "Balance", price: 28, desc: "PH-optimizing formula with Alpine rose water and mineral ferments.", img: "https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&q=80&w=600" },
+                { name: "Spotoff Serum", tag: "Clear", price: 45, desc: "Advanced targeted formula to eliminate blemishes and prevent breakouts.", img: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=600" },
+                { name: "Strength Elixir", tag: "Power", price: 58, desc: "Enriched with biotin to promote hair resilience and natural power.", img: "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&q=80&w=600" },
+                { name: "Trend Essence", tag: "Glow", price: 72, desc: "Cutting-edge whitening innovations for a luminous, clinical glow.", img: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&q=80&w=600" }
+            ];
+
+            const p = products[productId || 0];
+            if (p) {
+                document.getElementById('detail-tag').textContent = p.tag;
+                document.getElementById('detail-title').textContent = p.name;
+                document.getElementById('detail-desc').textContent = p.desc;
+                document.getElementById('detail-price').textContent = `$${p.price}`;
+
+                // Quantity Logic
+                let quantity = 1;
+                const qtyValue = document.getElementById('qty-value');
+                const btnPlus = document.getElementById('qty-plus');
+                const btnMinus = document.getElementById('qty-minus');
+
+                if (btnPlus && btnMinus && qtyValue) {
+                    btnPlus.onclick = () => {
+                        quantity++;
+                        qtyValue.textContent = quantity;
+                    };
+
+                    btnMinus.onclick = () => {
+                        if (quantity > 1) {
+                            quantity--;
+                            qtyValue.textContent = quantity;
+                        }
+                    };
+                }
+
+                const addBtn = document.getElementById('detail-add-btn');
+                if (addBtn) {
+                    addBtn.onclick = () => {
+                        if (window.addToCart) window.addToCart(p.name, p.price, p.img, quantity);
+                    };
+                }
+
+                // Initialize 3D Color
+                const colors = ["#d4af37", "#a5f3fc", "#fdfcf0", "#fda4af", "#ef4444", "#22c55e", "#ffffff"];
+                if (window.updateProduct3D) window.updateProduct3D(colors[productId || 0]);
+            }
+        });
+    </script>
+    <script src="three-scene.js"></script>
+</body>
+
+</html>
